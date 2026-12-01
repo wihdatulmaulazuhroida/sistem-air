@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AquaCount – Kalkulator & Analisis Air Sekolah</title><link rel="stylesheet" href="style.css"></head><body>
+<aside class="side"><div class="brand"><span class="drop">💧</span><div><b>AquaCount</b><small>Analisis air sekolah</small></div></div>
+<nav id="nav"><button data-go="dashboard"><i>📊</i><span>Dashboard</span></button><button data-go="data"><i>🗂️</i><span>Data Fasilitas</span></button><button data-go="kalkulator"><i>🧮</i><span>Kalkulator</span></button><button data-go="simulasi"><i>🎚️</i><span>Simulasi</span></button><button data-go="analisis"><i>🔎</i><span>Analisis</span></button></nav>
+<p class="note">Data tersimpan di browser ini (localStorage) dan bekerja offline.</p></aside>
+<main>
+<section class="view" id="v-dashboard"><h1>Dashboard</h1><p class="sub">Ringkasan konsumsi air dari data fasilitas terbaru.</p>
+<div id="hero" class="hero"></div><div id="stats" class="grid"></div>
+<div class="card"><h2>Konsumsi harian per fasilitas</h2><div id="chDash" class="chart"></div></div></section>
+
+<section class="view" id="v-data"><h1>Data Fasilitas</h1><p class="sub">Isi dengan hasil pengukuran lapangan (botol takar + stopwatch). Baris berlabel <span class="tag">Contoh</span> hanyalah data simulasi: ganti sebelum dipresentasikan.</p>
+<div class="card"><h2 id="formTitle">Tambah fasilitas</h2>
+<form id="form" novalidate><div class="fields">
+<label>Nama fasilitas<input id="fNama" maxlength="60" placeholder="mis. Keran wudu lantai 1"></label>
+<label>Kategori<select id="fKat"></select></label>
+<label>Debit Q (L/menit)<input id="fDebit" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Durasi t (menit/orang)<input id="fDur" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Frekuensi f (kali/hari)<input id="fFrek" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Pengguna n (orang/hari)<input id="fUser" type="number" min="0" step="1" inputmode="numeric"></label></div>
+<div class="helper"><b>Hitung debit dari pengukuran:</b> volume wadah <input id="hVol" type="number" min="0" step="any" value="1"> L, waktu isi <input id="hSec" type="number" min="0" step="any" placeholder="detik"> detik
+<button type="button" id="hBtn" class="ghost">Hitung Q</button> <output id="hOut"></output></div>
+<p id="err" class="err" role="alert"></p>
+<div class="row"><button class="primary" id="saveBtn">Tambah data</button><button type="button" id="cancelBtn" class="ghost" hidden>Batal edit</button></div></form></div>
+<div class="card"><div class="toolbar"><input id="q" type="search" placeholder="Cari nama fasilitas…"><select id="fil"></select>
+<button class="ghost" id="csv">Ekspor CSV</button><button class="ghost" id="clear">Kosongkan</button><button class="ghost" id="reset">Muat data contoh</button></div>
+<div class="scroll"><table><thead><tr><th>Fasilitas</th><th>Kategori</th><th>Q</th><th>t</th><th>f</th><th>n</th><th>V (L/hari)</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div></div></section>
+
+<section class="view" id="v-kalkulator"><h1>Kalkulator</h1><p class="sub">Rumus LKPD: V = Q × t × f × n, lalu V_bulan = (V_total × 22) / 1.000.</p><div id="calc"></div></section>
+
+<section class="view" id="v-simulasi"><h1>Simulasi Penghematan</h1><p class="sub">Geser parameter: hasil dihitung ulang langsung dari salinan data, data asli tidak berubah.</p>
+<div class="card"><div class="fields">
+<label>Penurunan debit: <b id="oD">25</b>%<input id="sDebit" type="range" min="0" max="60" step="5" value="25"></label>
+<label>Pengurangan durasi: <b id="oM">1</b> menit<input id="sDur" type="range" min="0" max="5" step="0.5" value="1"></label>
+<label>Terapkan pada kategori<select id="sCat"></select></label></div></div>
+<div id="sims" class="grid"></div>
+<div class="card"><h2>Total per skenario (L/hari)</h2><div id="chSc" class="chart"></div></div>
+<div class="card"><h2>Per fasilitas: awal vs kombinasi (L/hari)</h2><div id="chSim" class="chart"></div></div></section>
+
+<section class="view" id="v-analisis"><h1>Analisis</h1><p class="sub">Fungsi linear, fasilitas terboros, dan rekomendasi berbasis data Anda.</p>
+<div class="card"><h2>Fungsi linear f(x) = mx + c</h2><label class="inl">c (kebocoran tetap/cadangan awal, L): <input id="cIn" type="number" min="0" step="any" value="0"></label><div id="lin"></div><div id="chAcc" class="chart"></div></div>
+<div class="card"><h2>Status &amp; rekomendasi per fasilitas</h2><p class="sub">Status dibandingkan porsi rata-rata: Boros jika porsi ≥ 1,5× rata-rata, Waspada ≥ 1,1×, selain itu Aman.</p><div id="recs"></div></div>
+<div class="card"><h2>Estimasi biaya bulanan</h2><label class="inl">Tarif air (Rp/m³), isi sesuai tagihan sekolah: <input id="tIn" type="number" min="0" step="any" value="0"></label><p id="cost"></p></div></section>
+</main><div id="toast" role="status"></div><script src="app.js"></script></body></html>
